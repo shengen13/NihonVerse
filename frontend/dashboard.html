@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+.dashboard{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.dashboard-card{
+    width:500px;
+    text-align:center;
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    border:2px solid #d4af37;
+}
+
+.dashboard-card button{
+    margin-top:20px;
+    padding:12px 25px;
+    background:#6b0f1a;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<section class="dashboard">
+
+<div class="dashboard-card">
+
+    <h1>🏯 NihonVerse Dashboard</h1>
+
+    <h2 id="userEmail"></h2>
+
+    <p>
+        Welcome to your Japanese learning journey.
+    </p>
+
+    <button onclick="logout()">
+        Logout
+    </button>
+
+</div>
+
+</section>
+
+<script>
+
+const token =
+localStorage.getItem("token");
+
+if(!token){
+
+    window.location.href =
+    "login.html";
+}
+
+document
+.getElementById("userEmail")
+.innerText =
+localStorage.getItem("email");
+
+function logout(){
+
+    localStorage.clear();
+
+    window.location.href =
+    "login.html";
+}
+
+</script>
+
+</body>
+</html>
