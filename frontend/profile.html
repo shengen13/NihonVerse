@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NihonVerse Profile</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f5e6c8;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:700px;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+h1{
+    color:#8B0000;
+}
+
+.avatar{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    display:block;
+    margin:20px auto;
+}
+
+input,
+textarea,
+select{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+button{
+    background:#8B0000;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.xp-box{
+    margin-top:20px;
+    background:#fff4d6;
+    padding:15px;
+    border-radius:10px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h1>👤 My Profile</h1>
+
+<img
+id="avatarPreview"
+class="avatar"
+src="https://i.pravatar.cc/150"
+>
+
+<input
+type="text"
+id="username"
+placeholder="Username"
+>
+
+<input
+type="email"
+id="email"
+placeholder="Email"
+>
+
+<textarea
+id="bio"
+placeholder="Write your bio..."
+></textarea>
+
+<select id="jlptLevel">
+<option>N5</option>
+<option>N4</option>
+<option>N3</option>
+<option>N2</option>
+<option>N1</option>
+</select>
+
+<button onclick="saveProfile()">
+Save Profile
+</button>
+
+<div class="xp-box">
+
+<h3>⭐ XP Points</h3>
+
+<p id="xp">0 XP</p>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+async function saveProfile(){
+
+const profile = {
+
+username:
+document.getElementById("username").value,
+
+email:
+document.getElementById("email").value,
+
+bio:
+document.getElementById("bio").value,
+
+jlptLevel:
+document.getElementById("jlptLevel").value
+
+};
+
+await fetch(
+"http://localhost:5000/api/profile",
+{
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify(profile)
+}
+);
+
+alert("Profile Saved!");
+
+}
+
+</script>
+
+</body>
+</html>

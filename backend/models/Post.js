@@ -1,5 +1,14 @@
 const mongoose = require("mongoose");
 
+const CommentSchema = new mongoose.Schema({
+  author: String,
+  text: String,
+  createdAt: {
+    type: Date,
+    default: Date.now
+  }
+});
+
 const PostSchema = new mongoose.Schema(
   {
     title: {
@@ -15,7 +24,14 @@ const PostSchema = new mongoose.Schema(
     author: {
       type: String,
       required: true
-    }
+    },
+
+    likes: {
+      type: Number,
+      default: 0
+    },
+
+    comments: [CommentSchema]
   },
   {
     timestamps: true
