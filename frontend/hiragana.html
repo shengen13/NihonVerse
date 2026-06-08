@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Hiragana</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f5e6c8;
+padding:20px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:15px;
+}
+
+.card{
+background:white;
+padding:20px;
+text-align:center;
+font-size:2rem;
+border-radius:10px;
+}
+</style>
+
+</head>
+<body>
+
+<h1>🎌 Hiragana Basics</h1>
+
+<div class="grid">
+
+<div class="card">あ<br>a</div>
+<div class="card">い<br>i</div>
+<div class="card">う<br>u</div>
+<div class="card">え<br>e</div>
+<div class="card">お<br>o</div>
+
+<div class="card">か<br>ka</div>
+<div class="card">き<br>ki</div>
+<div class="card">く<br>ku</div>
+<div class="card">け<br>ke</div>
+<div class="card">こ<br>ko</div>
+
+</div>
+
+<br>
+
+<button onclick="completeLesson()">
+Complete Lesson (+20 XP)
+</button>
+
+<script>
+
+function completeLesson(){
+
+alert("Lesson Completed! +20 XP");
+
+}
+
+</script>
+
+</body>
+</html>
